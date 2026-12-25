@@ -25,7 +25,7 @@ Beside the skills:
 
 ## Install
 
-The plugin is the [`drupal/`](./drupal) folder. Its skills depend on the shared `references/` folder beside them, so install the plugin as a whole; do not copy a single skill folder.
+The plugin is the [`drupal/`](./drupal) folder. Its skills depend on the shared `references/` folder beside them, so install the plugin as a whole; do not copy a single skill folder. `npx skills add hussainweb/drupal-skills` lists the four skills and installs them, but it copies each skill folder alone, without `references/`, so a skill installed that way cannot read the files it depends on.
 
 **Claude Code**
 

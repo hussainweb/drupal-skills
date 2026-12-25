@@ -7,6 +7,9 @@
 2. No SKILL.md body (the text after the frontmatter) may exceed 24,000 bytes:
    Antigravity loads only that much. `agy plugin validate` only warns.
 3. Every reference file a SKILL.md or the reference index names must exist.
+4. A skill outside drupal/ serves this repository only and must be marked
+   `metadata.internal: true`, so `npx skills add` does not offer it. bd
+   rewrites its beads skill without the mark when it updates the skill.
 """
 
 import sys
@@ -59,6 +62,14 @@ for doc in [*walk("SKILL.md"), refs / "README.md"]:
         if name[0].isdigit() or name.startswith(("theme/", "archive/")):
             if not (refs / name).exists():
                 errors.append(f"{doc.relative_to(ROOT)}: names references/{name}, which does not exist")
+
+for skill in sorted(ROOT.rglob("SKILL.md")):
+    rel = skill.relative_to(ROOT)
+    if rel.parts[0] in ("drupal", ".git", "node_modules"):
+        continue
+    front = skill.read_text().split("\n---", 1)[0]
+    if not re.search(r"^metadata:\n(?:  .*\n)*?  internal: true$", front, re.M):
+        errors.append(f"{rel}: not marked metadata.internal: true, so npx skills would offer it")
 
 for e in errors:
     print(f"error: {e}")
