@@ -10,22 +10,22 @@ Agent skills for Drupal 11 and 12 development: scaffold a module, review module 
 
 | Skill | Use it to |
 |---|---|
-| [drupal-new-module](./skills/drupal-new-module/SKILL.md) | Scaffold a module with OOP hooks and no `.module` file, attribute-based plugins and routes, and tests that run on PHPUnit 12 |
-| [drupal-review](./skills/drupal-review/SKILL.md) | Review module code for security, caching, and what Drupal 12 deprecated or removed |
-| [drupal-theme-review](./skills/drupal-theme-review/SKILL.md) | Review a theme: Twig, libraries, OOP theme hooks, JS behaviors, single-directory components, accessibility, responsive images |
-| [drupal-upgrade](./skills/drupal-upgrade/SKILL.md) | Plan and run a major version upgrade, 11 → 12 first |
+| [drupal-new-module](./drupal/skills/drupal-new-module/SKILL.md) | Scaffold a module with OOP hooks and no `.module` file, attribute-based plugins and routes, and tests that run on PHPUnit 12 |
+| [drupal-review](./drupal/skills/drupal-review/SKILL.md) | Review module code for security, caching, and what Drupal 12 deprecated or removed |
+| [drupal-theme-review](./drupal/skills/drupal-theme-review/SKILL.md) | Review a theme: Twig, libraries, OOP theme hooks, JS behaviors, single-directory components, accessibility, responsive images |
+| [drupal-upgrade](./drupal/skills/drupal-upgrade/SKILL.md) | Plan and run a major version upgrade, 11 → 12 first |
 
 Beside the skills:
 
-- **[`references/`](./references/README.md)**: 30 reference files the skills read as they need them. They keep two things apart that most guides merge: what Drupal 12 *removed*, and what it only *deprecated* and still runs. Material for Drupal 10 and older is in `references/archive/`.
-- **[Field notes](./references/22-drupal-12-field-notes.md)**: a dated file on what early Drupal 12 upgrades ran into: contrib without a release, open core bugs, leaving Gin, tooling and hosting caveats. It ages; check its date.
+- **[`references/`](./drupal/references/README.md)**: 30 reference files the skills read as they need them. They keep two things apart that most guides merge: what Drupal 12 *removed*, and what it only *deprecated* and still runs. Material for Drupal 10 and older is in `references/archive/`.
+- **[Field notes](./drupal/references/22-drupal-12-field-notes.md)**: a dated file on what early Drupal 12 upgrades ran into: contrib without a release, open core bugs, leaving Gin, tooling and hosting caveats. It ages; check its date.
 - **A session note** (Claude Code): in a Drupal project, the agent is told the site's core and Drush versions and which CLI to use, read from `composer.lock`.
 - **A `drush` guard** (Claude Code, Codex, Antigravity): Drush 15 has no `drush` command, and its commands run through core's `vendor/bin/dr`. A `drush` call on such a site is stopped before it runs, with the `dr` form to use. Codex and Antigravity need Node 22.18 or newer for it.
 - **A `drupal-reviewer` agent** (Claude Code, Antigravity): read-only, takes one lens of a large audit so the review skills can work in parallel.
 
 ## Install
 
-The skills depend on the shared `references/` folder, so install the whole repository as a plugin; do not copy a single skill folder.
+The plugin is the [`drupal/`](./drupal) folder. Its skills depend on the shared `references/` folder beside them, so install the plugin as a whole; do not copy a single skill folder.
 
 **Claude Code**
 
@@ -38,12 +38,12 @@ The skills depend on the shared `references/` folder, so install the whole repos
 
 ```bash
 git clone https://github.com/hussainweb/drupal-skills.git
-agy plugin install ./drupal-skills
+agy plugin install ./drupal-skills/drupal
 ```
 
 **Other agents**
 
-Clone the repository and point the agent at its `skills/` folder, keeping `references/` beside it. Each skill reads the references as `../../references/` from its own directory.
+Clone the repository and point the agent at `drupal/skills/`, keeping `drupal/references/` beside it. Each skill reads the references as `../../references/` from its own directory.
 
 ## What it does not cover
 
@@ -54,18 +54,20 @@ Clone the repository and point the agent at its `skills/` folder, keeping `refer
 ## Working on it
 
 ```bash
-python3 scripts/check_repo.py                 # agent twins, skill size, reference links
-node --no-warnings --test core/tests/*.ts     # the command hook and version detection
-claude plugin test .                          # the Claude Code hooks module
-claude plugin validate --strict .             # Claude Code manifest
-agy plugin validate --strict .                # Antigravity manifest
+python3 scripts/check_repo.py                      # agent twins, skill size, reference links
+node --no-warnings --test drupal/core/tests/*.ts   # the command hook and version detection
+claude plugin test drupal                          # the Claude Code hooks module
+claude plugin validate --strict . && claude plugin validate --strict drupal
+agy plugin validate --strict drupal                # Antigravity manifest
 ```
 
-- `skills/`: the four skills, each with `evals/`.
-- `references/`: the shared library; `theme/` for theme topics, `archive/` for Drupal 10 and older.
-- `core/`: code the hooks of every agent share, with its Node tests.
-- `claude-code/`, `codex/`, `hooks.json`: the hooks for each agent.
-- `agents/` and `claude-code/agents/`: the reviewer agent in Antigravity's and Claude Code's schema, with the same body.
+Everything an installer receives is under `drupal/`; the repository root holds only what maintaining it needs (this README, CI, the check script, and the beads issue database in `.beads/`).
+
+- `drupal/skills/`: the four skills, each with `evals/`.
+- `drupal/references/`: the shared library; `theme/` for theme topics, `archive/` for Drupal 10 and older.
+- `drupal/core/`: code the hooks of every agent share, with its Node tests.
+- `drupal/claude-code/`, `drupal/codex/`, `drupal/hooks.json`: the hooks for each agent.
+- `drupal/agents/` and `drupal/claude-code/agents/`: the reviewer agent in Antigravity's and Claude Code's schema, with the same body.
 
 When a reference changes, check the claim against the Drupal core source for the versions named at the top of this file, and update that line when a new core or Drush release has been checked.
 

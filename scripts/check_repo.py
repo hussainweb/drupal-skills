@@ -51,7 +51,7 @@ for skill in walk("SKILL.md"):
 
 import re
 
-refs = ROOT / "references"
+refs = ROOT / "drupal" / "references"
 named = re.compile(r"`((?:theme/|archive/)?[0-9a-z][0-9a-z-]*\.md)`|\]\(((?:theme/|archive/)?[0-9a-z-]+\.md)\)")
 for doc in [*walk("SKILL.md"), refs / "README.md"]:
     for a, b in named.findall(doc.read_text()):

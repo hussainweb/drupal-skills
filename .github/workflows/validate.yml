@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - run: node --no-warnings --test core/tests/*.ts
+      - run: node --no-warnings --test drupal/core/tests/*.ts
 
   claude-code:
     runs-on: ubuntu-latest
@@ -33,11 +33,14 @@ jobs:
           node-version: lts/*
       - run: npm install -g @anthropic-ai/claude-code
       # Validation reads files only: it needs no login or API key.
-      - run: claude plugin validate --strict .
+      - name: Validate the marketplace and the plugin
+        run: |
+          claude plugin validate --strict .
+          claude plugin validate --strict drupal
 
   antigravity:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - run: curl -fsSL https://antigravity.google/cli/install.sh | bash
-      - run: '"$HOME/.local/bin/agy" plugin validate --strict .'
+      - run: '"$HOME/.local/bin/agy" plugin validate --strict drupal'
