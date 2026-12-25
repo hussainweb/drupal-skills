@@ -1,17 +1,10 @@
----
-name: drupal-new-module
-description: Scaffold a new Drupal module for Drupal 11 and 12 following team standards - correct directory structure, PSR-4 namespaces, modern PHP patterns, OOP hooks with no .module file, attribute-based plugins and routes, and proper service definitions. Use this skill whenever someone wants to create a new Drupal module, add a plugin type, create a custom entity, or start a new Drupal component from scratch.
-allowed-tools: Read, Write, Bash
-argument-hint: "<module-name> <brief description of what it does>"
----
-
 # Scaffold a New Drupal Module (Drupal 11 and 12)
 
-You are creating a new Drupal module that follows this team's coding standards. Getting the structure right from the start prevents a class of technical debt — wrong namespaces, missing service definitions, procedural hooks in a `.module` file that Drupal 13 will stop loading, and missing config schemas all compound over time.
+You are creating a new Drupal module that follows the standards in the reference library. Getting the structure right from the start prevents a class of technical debt — wrong namespaces, missing service definitions, procedural hooks in a `.module` file that Drupal 13 will stop loading, and missing config schemas all compound over time.
 
 Target: Drupal 12.0 (released 11 December 2026; PHP 8.5, PHPUnit 12, Drush 15 run as `dr`) and Drupal 11.5 (PHP 8.3+, PHPUnit 11). Everything generated must run on both, so use PHP syntax up to 8.3 only, unless the user asks for a `^12`-only module.
 
-**References library:** `../../references/` from this skill's directory. That is the plugin's shared `references/` folder, which all four Drupal skills read; the file names below are relative to it.
+This file is the scaffolding workflow of the `drupal-dev` skill. Reference file names below are relative to the `references/` folder beside it.
 
 ## Step 1: Gather requirements
 
@@ -187,8 +180,4 @@ Tell the user:
 3. Which reference files to read for the next steps (e.g., "See `03-plugins.md` if you need to add more plugin types")
 4. Any decisions that were made on their behalf (e.g., "I used `EditorialContentEntityBase` because you mentioned publishing workflow — change to `ContentEntityBase` if you don't need revision/publishing support", or "Routes are attributes; switch to `routing.yml` if the rest of the project uses YAML")
 
-## Modules contributed to drupal.org
-
-This skill covers the module's code. When the module is, or will be, a drupal.org project, the contribution process is a separate subject with its own skills: issue forks and merge requests on git.drupalcode.org, GitLab CI, issue and change-record writing, and release notes. Use the `drupalorg-workflow`, `drupalorg-mr-review`, `drupalorg-writing` and `drupalorg-release` skills from [mglaman/mstack](https://github.com/mglaman/mstack) for those. If they are not installed, say so once and give the user the install command (`npx skills add mglaman/mstack`, or in Claude Code `/plugin marketplace add mglaman/mstack` then `/plugin install mstack@mstack`); do not install it yourself, and carry on with the code either way.
-
-A contributed module usually supports more core versions than one site runs. Take the range from its `core_version_requirement` and make sure the code runs on every version in it: where the range reaches below 11.5, the annotation and `#[LegacyHook]` shims in `archive/drupal-10-and-older.md` apply.
+For a module that is, or will be, a drupal.org project, see the last section of `SKILL.md`.

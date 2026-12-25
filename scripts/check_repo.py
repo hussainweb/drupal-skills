@@ -6,7 +6,8 @@
    the frontmatter, where the tool names differ, may differ.
 2. No SKILL.md body (the text after the frontmatter) may exceed 24,000 bytes:
    Antigravity loads only that much. `agy plugin validate` only warns.
-3. Every reference file a SKILL.md or the reference index names must exist.
+3. Every reference file a skill's Markdown files or the reference index name
+   must exist.
 4. A skill outside drupal/ serves this repository only and must be marked
    `metadata.internal: true`, so `npx skills add` does not offer it. bd
    rewrites its beads skill without the mark when it updates the skill.
@@ -54,9 +55,9 @@ for skill in walk("SKILL.md"):
 
 import re
 
-refs = ROOT / "drupal" / "references"
+refs = ROOT / "drupal" / "skills" / "drupal-dev" / "references"
 named = re.compile(r"`((?:theme/|archive/)?[0-9a-z][0-9a-z-]*\.md)`|\]\(((?:theme/|archive/)?[0-9a-z-]+\.md)\)")
-for doc in [*walk("SKILL.md"), refs / "README.md"]:
+for doc in [*walk("SKILL.md"), *sorted((ROOT / "drupal" / "skills").glob("*/*.md")), refs / "README.md"]:
     for a, b in named.findall(doc.read_text()):
         name = a or b
         if name[0].isdigit() or name.startswith(("theme/", "archive/")):

@@ -1,6 +1,6 @@
 ---
 name: drupal-reviewer
-description: Review Drupal module or theme code for one lens of a larger audit (routing and security, entities and config, services and hooks, caching and theming, tests, Twig and accessibility) against reference files the caller names, and report findings by severity with file and line. Read-only. Use from the drupal-review and drupal-theme-review skills when an audit spans many files, one agent per lens in parallel. Give it the files, the lens, the absolute paths of the reference files for that lens, and the site's Drupal and Drush versions.
+description: Review Drupal module or theme code for one lens of a larger audit (routing and security, entities and config, services and hooks, caching and theming, tests, Twig and accessibility) against reference files the caller names, and report findings by severity with file and line. Read-only. Use from the drupal-review skill when an audit spans many files, one agent per lens in parallel. Give it the files, the lens, the absolute paths of the reference files for that lens, and the site's Drupal and Drush versions.
 tools:
   - read_file
   - run_command
@@ -17,7 +17,7 @@ The caller gives you:
 
 - **Files** to review: paths or a directory, and what they are (a module, a theme, a pull request's changed files).
 - **Lens**: the aspect to judge, for example "routing, access and security", "entities, database and config", "services, plugins and hooks", "caching and theming", "tests", or for a theme "Twig, accessibility and responsive images".
-- **Reference files**: absolute paths of the reference files that define the standard for that lens. They belong to the Drupal plugin's shared `references/` folder.
+- **Reference files**: absolute paths of the reference files that define the standard for that lens. They belong to the `references/` folder of the `drupal-dev` skill.
 - **Site versions**, when known: the Drupal core and Drush versions the code runs on, and its `core_version_requirement`.
 - Optionally a path to write the report to.
 

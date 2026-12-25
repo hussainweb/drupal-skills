@@ -1,6 +1,6 @@
 # Drupal Development References
 
-These references define the team standards for **Drupal 11 and 12** development. One copy serves all four skills in this plugin (`drupal-new-module`, `drupal-review`, `drupal-theme-review`, `drupal-upgrade`). Use these files as a checklist during code writing, review, and architecture decisions.
+These references define the team standards for **Drupal 11 and 12** development. This folder belongs to the `drupal-dev` skill; `drupal-review` and `drupal-upgrade` read it as `../drupal-dev/references/`. Use these files as a checklist during code writing, review, and architecture decisions.
 
 > **Drupal 12.0** (released 11 December 2026): PHP 8.5 · Symfony 8.2 · Twig 3 · PHPUnit 12.5 · Drush 15, run as `dr`
 >

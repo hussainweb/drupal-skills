@@ -11,7 +11,7 @@ You are guiding a team through a Drupal major version upgrade. This is a structu
 
 The current major transition is **Drupal 11 → 12**. Drupal 12.0.0 was released on 11 December 2026, a day after 11.5.0, and Drupal 10 reached end of life that week. Drupal 12 requires PHP 8.5, Symfony 8.2, PHPUnit 12 and Drush 15 (whose commands run as `dr`; there is no `drush` executable any more), must be upgraded from 11.5, and removes nine core modules and three core themes. Drupal 11 stays supported until early December 2028, so the upgrade is not urgent on its own; 11.5.x security support ends on 18 August 2027, by which time the site must be on 11.6 or 12.
 
-**References library:** `../../references/` from this skill's directory. That is the plugin's shared `references/` folder, which all four Drupal skills read; the file names below are relative to it.
+**References library:** `../drupal-dev/references/` from this skill's directory: the `references/` folder of the `drupal-dev` skill, which is installed beside this one. File names below are relative to it. If that folder is not there, the `drupal-dev` skill is not installed: tell the user the upgrade guidance needs it (the whole plugin, or `npx skills add hussainweb/drupal-skills --skill drupal-dev`), and do not plan the upgrade from memory as if the files had been read.
 
 Read these before starting:
 - `20-upgrade-philosophy.md` — how Drupal major versions work, what the tools are
