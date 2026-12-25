@@ -1,0 +1,7 @@
+__pycache__/
+*-workspace/
+.claude/settings.local.json
+.antigravitycli
+# Claude Code writes these into the plugin when it loads it.
+.claude-plugin/types/
+tsconfig.json
